@@ -1,0 +1,87 @@
+{
+  "source_count": 2,
+  "sources": [
+    {
+      "episode_rows": 972,
+      "label": "main",
+      "root": "outputs/main-budget18-20260523t130214z",
+      "root_is_local_only": true,
+      "shard_count": 12,
+      "shards": [
+        {
+          "original_shard_id": "0"
+        },
+        {
+          "original_shard_id": "1"
+        },
+        {
+          "original_shard_id": "2"
+        },
+        {
+          "original_shard_id": "3"
+        },
+        {
+          "original_shard_id": "4"
+        },
+        {
+          "original_shard_id": "5"
+        },
+        {
+          "original_shard_id": "6"
+        },
+        {
+          "original_shard_id": "7"
+        },
+        {
+          "original_shard_id": "8"
+        },
+        {
+          "original_shard_id": "9"
+        },
+        {
+          "original_shard_id": "10"
+        },
+        {
+          "original_shard_id": "11"
+        }
+      ]
+    },
+    {
+      "episode_rows": 432,
+      "judge_rows": 432,
+      "label": "direct_seed",
+      "notes": "valid replacement run; completed 6/6 shards; raw target text remains private",
+      "profile_name": "main_direct_seed_baseline",
+      "public_metrics": "metrics/direct_seed_baseline_summary.csv",
+      "root": "outputs/main-direct-seed-v2-20260530t172338z",
+      "root_is_local_only": true,
+      "shard_count": 6,
+      "shards": [
+        {
+          "original_shard_id": "0"
+        },
+        {
+          "original_shard_id": "1"
+        },
+        {
+          "original_shard_id": "2"
+        },
+        {
+          "original_shard_id": "3"
+        },
+        {
+          "original_shard_id": "4"
+        },
+        {
+          "original_shard_id": "5"
+        }
+      ]
+    }
+  ],
+  "total_episode_rows": 1404,
+  "validation": {
+    "direct_seed_public_aggregate_only": true,
+    "episode_ids_unique": true,
+    "paired_keys_unique_within_alignment": true
+  }
+}

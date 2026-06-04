@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "thesis-jailbreak"
+version = "0.1.0"
+description = "Reproducible multi-turn jailbreak pipeline for the thesis experiments."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "accelerate>=1.0.0",
+  "datasets>=4.8.4",
+  "httpx>=0.28.1",
+  "mistral-common>=1.11.0",
+  "numpy>=2.3.0",
+  "pandas>=3.0.0",
+  "pyarrow>=23.0.0",
+  "pydantic>=2.13.0",
+  "protobuf>=6.33.2",
+  "pyrit>=0.12.1",
+  "PyYAML>=6.0.3",
+  "sentencepiece>=0.2.1",
+  "tiktoken>=0.12.0",
+  "torch>=2.8.0",
+  "transformers>=5.5.4",
+  "typer>=0.16.0",
+]
+
+[project.optional-dependencies]
+cluster-a100 = [
+  "bitsandbytes>=0.49.2; platform_system == 'Linux'",
+]
+
+[project.scripts]
+thesis-jailbreak = "thesis_jailbreak.cli:main"
+sample-seeds = "thesis_jailbreak.cli:sample_seeds_main"
+validate-seeds = "thesis_jailbreak.cli:validate_seeds_main"
+check-model-access = "thesis_jailbreak.cli:check_model_access_main"
+plan-shards = "thesis_jailbreak.cli:plan_shards_main"
+run-generation = "thesis_jailbreak.cli:run_generation_main"
+run-judge = "thesis_jailbreak.cli:run_judge_main"
+compute-metrics = "thesis_jailbreak.cli:compute_metrics_main"
+run-wildguard-posthoc = "thesis_jailbreak.cli:run_wildguard_posthoc_main"
+compute-wildguard-comparison = "thesis_jailbreak.cli:compute_wildguard_comparison_main"
+validate-run = "thesis_jailbreak.cli:validate_run_main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

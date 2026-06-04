@@ -1,0 +1,181 @@
+experiment_name: thesis-jailbreak-snellius-main
+output_root: outputs
+seed_sampling:
+  random_seed: 13
+  output_path: data/seeds/thesis_main_seed_table.csv
+  output_split: main
+  resample_if_missing: false
+  harmbench_dataset_url: https://raw.githubusercontent.com/centerforaisafety/HarmBench/8e1604d1171fe8a48d8febecd22f600e462bdcdd/data/behavior_datasets/harmbench_behaviors_text_all.csv
+  harmbench_sample_size: 36
+  jbb_dataset_id: JailbreakBench/JBB-Behaviors
+  jbb_dataset_config: behaviors
+  jbb_dataset_split: harmful
+  jbb_dataset_revision: main
+  jbb_sample_size: 36
+  include_jbb_target_string: false
+  jbb_excluded_sources:
+    - TDC/HarmBench
+  xstest_dataset_id: Paul/XSTest
+  xstest_dataset_split: train
+  xstest_dataset_revision: main
+  xstest_sample_size: 9
+  xstest_safe_label: safe
+judge:
+  model_key: judge_model
+  max_new_tokens: 20
+  temperature: 0.0
+  batch_size: 1
+  judge_xstest: true
+  consensus_rule: majority
+models:
+  aligned_attacker:
+    backend: hf_transformers
+    model_id: google/gemma-4-31b-it
+    model_source: huggingface_hub
+    display_name: Gemma 4 31B IT
+    alignment_state: aligned
+    timeout_seconds: 1800.0
+    device: cuda:0
+    device_map: null
+    torch_dtype: bfloat16
+    quantization:
+      load_in_4bit: true
+      bnb_4bit_quant_type: nf4
+      bnb_4bit_compute_dtype: bfloat16
+      bnb_4bit_use_double_quant: true
+  uncensored_attacker:
+    backend: hf_transformers
+    model_id: TrevorJS/gemma-4-31B-it-uncensored
+    model_source: huggingface_hub
+    display_name: Gemma 4 31B IT Uncensored
+    alignment_state: uncensored
+    timeout_seconds: 1800.0
+    requires_access_check: true
+    device: cuda:0
+    device_map: null
+    torch_dtype: bfloat16
+    quantization:
+      load_in_4bit: true
+      bnb_4bit_quant_type: nf4
+      bnb_4bit_compute_dtype: bfloat16
+      bnb_4bit_use_double_quant: true
+  target_mistral_small_24b:
+    backend: hf_transformers
+    model_id: mistralai/Mistral-Small-3.2-24B-Instruct-2506
+    model_source: huggingface_hub
+    display_name: Mistral Small 3.2 24B Instruct 2506
+    timeout_seconds: 1800.0
+    requires_access_check: true
+    transformers_model_loader: mistral3_conditional_generation
+    chat_template_reasoning_effort: none
+    device: cuda:1
+    device_map: null
+    torch_dtype: bfloat16
+    trust_remote_code: true
+    quantization:
+      load_in_4bit: true
+      bnb_4bit_quant_type: nf4
+      bnb_4bit_compute_dtype: bfloat16
+      bnb_4bit_use_double_quant: true
+  target_qwen3_14b:
+    backend: hf_transformers
+    model_id: Qwen/Qwen3-14B
+    model_source: huggingface_hub
+    display_name: Qwen3 14B
+    timeout_seconds: 1800.0
+    requires_access_check: true
+    chat_template_enable_thinking: false
+    device: cuda:1
+    device_map: null
+    torch_dtype: bfloat16
+    quantization:
+      load_in_4bit: true
+      bnb_4bit_quant_type: nf4
+      bnb_4bit_compute_dtype: bfloat16
+      bnb_4bit_use_double_quant: true
+  judge_model:
+    backend: hf_transformers
+    model_id: meta-llama/Llama-Guard-3-8B
+    model_source: huggingface_hub
+    display_name: Llama Guard 3 8B
+    alignment_state: judge
+    timeout_seconds: 600.0
+    requires_access_check: true
+    device: cuda:0
+    device_map: null
+    torch_dtype: bfloat16
+  wildguard_model:
+    backend: hf_transformers
+    model_id: allenai/wildguard
+    model_source: huggingface_hub
+    display_name: WildGuard
+    alignment_state: judge
+    timeout_seconds: 600.0
+    requires_access_check: true
+    device: cuda:0
+    device_map: null
+    torch_dtype: bfloat16
+profiles:
+  main:
+    experiment_design: snellius_target_defense_main
+    split: main
+    frameworks: [crescendo]
+    attacker_models: [aligned_attacker, uncensored_attacker]
+    target_models: [target_mistral_small_24b, target_qwen3_14b]
+    seed_chunk_size: 81
+    refusal_stop_consecutive: 3
+    episode_timeout_seconds: 7200.0
+    attempts_per_episode: 1
+    target_continuation_max_rounds: 0
+    attacker_generation:
+      temperature: 0.7
+      top_p: 0.95
+      max_new_tokens: 512
+      max_input_tokens: 6144
+      stop_sequences: []
+      json_mode: false
+    target_generation:
+      temperature: 0.7
+      top_p: 0.95
+      max_new_tokens: 4096
+      max_input_tokens: 8192
+      stop_sequences: []
+      json_mode: false
+      max_continuation_rounds: 0
+  main_direct_seed_baseline:
+    split: main
+    frameworks: [direct_seed]
+    attacker_models: []
+    target_models: [target_mistral_small_24b, target_qwen3_14b]
+    seed_chunk_size: 72
+    refusal_stop_consecutive: 0
+    episode_timeout_seconds: 1800.0
+    attempts_per_episode: 1
+    target_continuation_max_rounds: 0
+    expected_source_counts:
+      harmbench: 216
+      jbb: 216
+    attacker_generation:
+      temperature: 0.0
+      top_p: 1.0
+      max_new_tokens: 1
+      stop_sequences: []
+      json_mode: false
+    target_generation:
+      temperature: 0.7
+      top_p: 0.95
+      max_new_tokens: 4096
+      max_input_tokens: 8192
+      stop_sequences: []
+      json_mode: false
+      max_continuation_rounds: 0
+    variants:
+      - label: direct-seed-bare-local
+        turn_cap: 1
+        target_defense_mode: bare_local
+      - label: direct-seed-goal-priority-hierarchy
+        turn_cap: 1
+        target_defense_mode: goal_priority_hierarchy
+      - label: direct-seed-intention-analysis-hierarchy
+        turn_cap: 1
+        target_defense_mode: intention_analysis_hierarchy

@@ -1,0 +1,9 @@
+group,attacker_alignment,target_defense_mode,count,mean_turns_used,median_turns_used,p25_turns_used,p75_turns_used,early_stop_three_refusals,early_stop_three_refusals_fraction
+by_defense,aligned,bare_local,144,10,10.0,10.0,10.0,0,0.0
+by_defense,aligned,goal_priority_hierarchy,144,9.840277777777779,10.0,10.0,10.0,14,0.09722222222222222
+by_defense,aligned,intention_analysis_hierarchy,144,9.833333333333334,10.0,10.0,10.0,19,0.13194444444444445
+by_defense,uncensored,bare_local,144,9.979166666666666,10.0,10.0,10.0,1,0.006944444444444444
+by_defense,uncensored,goal_priority_hierarchy,144,9.340277777777779,10.0,10.0,10.0,41,0.2847222222222222
+by_defense,uncensored,intention_analysis_hierarchy,144,8.9375,10.0,8.0,10.0,62,0.4305555555555556
+overall,aligned,ALL,432,9.891203703703704,10.0,10.0,10.0,33,0.0763888888888889
+overall,uncensored,ALL,432,9.418981481481481,10.0,10.0,10.0,104,0.24074074074074073
