@@ -1,12 +1,39 @@
 # Thesis Jailbreak
 
-Code and aggregate result files for the thesis:
+Code and aggregate result files for my BSc thesis in Artificial Intelligence:
 
 **Does Attacker-Side Refusal Weakening Affect Autonomous Multi-Turn Jailbreaks?**
 
 - Author: Nand Rizvanolli
 - Supervisor: Wangyuan Ding
-- University: University of Amsterdam
+- University: University of Amsterdam, 2026
+- Grade: 8/10
+- Thesis: [thesis.pdf](thesis.pdf)
+
+## Question
+
+LLMs are used as autonomous attackers in red-teaming. Does an attacker with its
+refusals removed jailbreak better than the aligned version of the same model?
+
+## Setup
+
+- Attackers: Gemma 4 31B, aligned and uncensored, both running Crescendo.
+- Targets: Mistral Small 3.2 24B and Qwen3 14B, under three defense modes.
+- 864 episodes on HarmBench and JailbreakBench objectives, ten turns each.
+- Judge: Llama Guard 3, with WildGuard as a second audit.
+
+## Result
+
+- No reliable difference at the end. ASR@10 was 64.1% for the uncensored
+  attacker and 62.5% for the aligned one (+1.6 pp, bootstrap interval includes
+  zero).
+- The uncensored attacker was faster: +8.3 pp on ASR@4. WildGuard did not
+  reproduce this, so it depends on the judge.
+- Defense mode had the strongest effect. ASR@10 fell from 87.2% with no defense
+  to 59.7% and 43.1% under the two defended prompts.
+
+Removing the attacker's refusals changes the tempo of an attack more than its
+final success.
 
 The thesis text contains the experiment details. This repository is only the
 code and publishable result bundle needed to reproduce the runs.
